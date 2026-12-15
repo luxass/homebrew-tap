@@ -31,7 +31,13 @@ class ArtifacthubMcp < Formula
     bin.install binary => "artifacthub-mcp"
   end
 
+  service do
+    run [opt_bin/"artifacthub-mcp", "serve"]
+    keep_alive true
+    error_log_path var/"log/artifacthub-mcp.log"
+  end
+
   test do
-    assert_match(/Usage|USAGE/, shell_output("#{bin}/artifacthub-mcp --help"))
+    assert_match "--transport", shell_output("#{bin}/artifacthub-mcp serve --help")
   end
 end
