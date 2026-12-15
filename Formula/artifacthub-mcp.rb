@@ -4,6 +4,8 @@ class ArtifacthubMcp < Formula
   version "0.2.14"
   license "MIT"
 
+  # The release updater matches each checksum and its sha-update-id on the same line.
+  # rubocop:disable Layout/LineLength
   on_macos do
     if Hardware::CPU.arm?
       url "#{homepage}/releases/download/artifacthub-mcp%40#{version}/artifacthub-mcp-#{version}-aarch64-apple-darwin.tar.gz"
@@ -23,6 +25,7 @@ class ArtifacthubMcp < Formula
       sha256 "ac0703ba4acf13ec061f4be3649cbbace849e8a582209519a2a73323feb379f9" # sha-update-id: artifacthub-mcp-x86_64-unknown-linux-gnu
     end
   end
+  # rubocop:enable Layout/LineLength
 
   def install
     binary = Dir["**/artifacthub-mcp"].find { |path| File.file?(path) && File.executable?(path) }
