@@ -1,0 +1,8 @@
+# The release updater matches the digest and its target marker on the same line.
+inherit_mode:
+  merge:
+    - AllowedPatterns
+
+Layout/LineLength:
+  AllowedPatterns:
+    - '^\s*sha256 "[0-9a-f]{64}" # sha-update-id: [a-z0-9_-]+$'
