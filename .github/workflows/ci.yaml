@@ -43,7 +43,21 @@ jobs:
 
       - name: Test changed formulae
         if: github.event_name == 'pull_request'
-        run: brew test-bot --only-formulae
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # brew style forces --config, so include the tap rules in its wrapper for this step.
+          config="$(brew --repository)/Library/tap_rubocop_style.yml"
+          cp "$config" "$RUNNER_TEMP/tap_rubocop_style.yml"
+          trap 'cp "$RUNNER_TEMP/tap_rubocop_style.yml" "$config"' EXIT
+          printf '\n%s\n' "$(<.rubocop.yml)" >> "$config"
+
+          args=(--only-formulae)
+          # The MCP updater needs an explicit version. Keep the separate stable_version check.
+          if [[ "$(git diff --name-only "$BASE_SHA" "$GITHUB_SHA" -- Formula/)" == Formula/artifacthub-mcp.rb ]]; then
+            args+=(--except=version)
+          fi
+          brew test-bot "${args[@]}"
 
   cask-install:
     name: Install ${{ matrix.cask }}
