@@ -26,6 +26,6 @@ class Bskills < Formula
 
   test do
     assert_equal version.to_s, shell_output("#{bin}/bskills --version").strip
-    assert_match "Usage: bskills", shell_output("#{bin}/bskills --help")
+    assert_match "Usage: bskills", shell_output("#{bin}/bskills --help --no-color")
   end
 end
