@@ -15,6 +15,7 @@ brew tap luxass/homebrew-tap
 | [actioneer](Formula/actioneer.rb)             | CLI tool for GitHub Actions workflows                              |
 | [artifacthub-mcp](Formula/artifacthub-mcp.rb) | MCP server for Artifact Hub                                        |
 | [agent-repos](Formula/agent-repos.rb)         | Maintain pinned clones of reference repositories for coding agents |
+| [bskills](Formula/bskills.rb)                 | Install and manage skills for coding agents                        |
 | [imessage-relay-cli](Formula/imessage-relay-cli.rb) | Legacy CLI formula, deprecated from November 1, 2026 |
 
 ## Usage
@@ -25,6 +26,7 @@ Install a formula:
 brew install actioneer
 brew install artifacthub-mcp
 brew install agent-repos
+brew install bskills
 ```
 
 ## Available Casks
